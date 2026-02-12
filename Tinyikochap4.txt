@@ -1,0 +1,81 @@
+CHAPTER 4 
+
+
+/*1. Modify the following SQL command so that the Rep_ID column is the PRIMARY KEY for
+the table and the default value of Y is assigned to the Comm column. (The Comm column
+indicates whether the sales representative earns commission.)
+CREATE TABLE store_reps
+(rep_ID NUMBER(5),
+last VARCHAR2(15),
+first VARCHAR2(10),
+comm CHAR(1));
+2. Change the STORE_REPS table so that NULL values can’t be entered in the name
+columns (First and Last).
+3. Change the STORE_REPS table so that only a Y or N can be entered in the Comm
+column.
+138
+Chapter 4
+4. Add a column named Base_salary with a datatype of NUMBER(7,2) to the STORE_REPS
+table. Ensure that the amount entered is above zero.
+5. Create a table named BOOK_STORES to include the columns listed in the following chart.
+6. Add a constraint to make sure the Rep_ID value entered in the BOOK_STORES table is a
+valid value contained in the STORE_REPS table. The Rep_ID columns of both tables were
+initially created as different datatypes. Does this cause an error when adding the
+constraint? Make table modifications as needed so that you can add the required
+constraint.
+7. Change the constraint created in Assignment #6 so that associated rows of the
+BOOK_STORES table are deleted automatically if a row in the STORE_REPS table is
+deleted.
+8. Create a table named REP_CONTRACTS containing the columns listed in the following
+chart. A composite PRIMARY KEY constraint including the Rep_ID, Store_ID, and Quarter
+columns should be assigned. In addition, FOREIGN KEY constraints should be assigned to
+both the Rep_ID and Store_ID columns
+9. Produce a list of information about all existing constraints on the STORE_REPS table.
+10. Issue the commands to disable and then enable the CHECK constraint on the Base_salary
+column.*/
+
+1.CREATE TABLE STORE_REPS(
+REP_ID NUMBER(5),
+LAST VARCHAR2(15),
+FIRST VARCHAR2(10),
+COMM CHAR(1)
+);
+ALTER TABLE STORE_REPS
+ADD CONSTRAINT STORE_REPS_REP_ID_PK 
+PRIMARY KEY (REP_ID);
+2.ALTER TABLE STORE_REPS
+MODIFY LAST CONSTRAINT STORE_REPS_LAST_NN NOT NULL;
+ALTER TABLE STORE_REPS
+MODIFY FIRST CONSTRAINT STORE_REPS_FIRST_NN NOT NULL;
+4.ALTER TABLE STORE_REPS 
+ADD BASE_SALARY NUMBER(7,2);
+ALTER TABLE STORE_REPS 
+ADD CONSTRAINT BASE_SALARY_CK CHECK 
+(BASE_SALARY>0);
+5.CREATE TABLE BOOK_STORES(
+STORE_ID NUMBER(8),
+NAME VARCHAR2(30),
+CONTACT VARCHAR2(30),
+REP_ID NUMBER(5)
+);
+6.ALTER TABLE BOOK_STORES
+ADD CONSTRAINT BOOK_STORES_STORE_ID_PK
+PRIMARY KEY(STORE_ID);
+ALTER TABLE BOOK_STORES
+ADD CONSTRAINT NAME_UK UNIQUE NAME;
+ALTER TABLE BOOK_STORES 
+ADD CONSTRAINT BOOK_STORES_STORE_ID_FK FOREIGN KEY(REP_ID)
+REFERENCES STORE_REPS(REP_ID);
+8.CREATE TABLE REP_CONTACTS(
+STORE_ID NUMBER(8),
+NAME NUMBER(5),
+QUARTER CHAR(3),
+REP_ID NUMBER(5)
+);
+9.SELECT CONSTRAINT_NAME, CONSTRAINT_TYPE
+FROM USER_CONSTRAINTS
+WHERE TABLE_NAME = 'STORE_REPS';
+10.ALTER TABLE STORE_REPS 
+DISABLE CONSTRAINT BASE_SALARY_CK;
+ALTER TABLE STORE_REPS 
+ENABLE CONSTRAINT BASE_SALARY_CK;
